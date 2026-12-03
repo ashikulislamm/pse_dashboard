@@ -1,7 +1,9 @@
 
 when:
   - event: push
-    branch: main
+    branch: master
+  - event: manual
+    branch: master
 
 steps:
   - name: verify
