@@ -1,0 +1,24 @@
+
+when:
+  - event: push
+    branch: main
+
+steps:
+  - name: verify
+    image: node:22-alpine
+    commands:
+      - npm ci
+      - npm run typecheck
+      - npm run lint
+      - npm test
+
+  - name: build-and-deploy
+    image: docker:29-cli
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /applications/pse_dashboard:/deploy
+    commands:
+      - apk add --no-cache docker-cli-compose
+      - docker build --pull -t pse-dashboard:$CI_COMMIT_SHA -t pse-dashboard:latest .
+      - cd /deploy
+      - docker compose -f compose.yaml up -d --force-recreate
