@@ -21,6 +21,12 @@ steps:
       - /applications/pse_dashboard:/deploy
     commands:
       - apk add --no-cache docker-cli-compose
-      - docker build --pull -t pse-dashboard:$CI_COMMIT_SHA -t pse-dashboard:latest .
+      - echo "=== Woodpecker workspace ==="
+      - pwd
+      - echo "CI commit: $CI_COMMIT_SHA"
+      - echo "=== Workspace package hashes ==="
+      - sha256sum package.json package-lock.json
+      - echo "=== Build image ==="
+      - docker build --no-cache --pull -t pse-dashboard:$CI_COMMIT_SHA -t pse-dashboard:latest .
       - cd /deploy
       - docker compose -f compose.yaml up -d --force-recreate
