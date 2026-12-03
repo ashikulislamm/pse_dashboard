@@ -48,10 +48,10 @@ Flat, neutral, low-chroma. Define as CSS variables in `globals.css`; reference t
 | `--foreground` | `#18181B` | Primary text |
 | `--muted-foreground` | `#52525B` | Secondary text (4.5:1+ on white) |
 | `--subtle-foreground` | `#71717A` | Captions, placeholders (large/secondary only) |
-| `--primary` | `#1D4ED8` | Primary button, links, selected state, focus ring |
-| `--primary-hover` | `#1E40AF` | Primary hover |
+| `--primary` | `#18181B` | Primary button, links, selected state, focus ring |
+| `--primary-hover` | `#3F3F46` | Primary hover |
 | `--primary-foreground` | `#FFFFFF` | Text on primary |
-| `--primary-subtle` | `#EFF4FF` | Selected row / active nav background |
+| `--primary-subtle` | `#EBEBED` | Selected row / active nav background |
 
 ### 3.2 Neutrals and accent (dark)
 
@@ -65,10 +65,10 @@ Flat, neutral, low-chroma. Define as CSS variables in `globals.css`; reference t
 | `--foreground` | `#F4F4F5` |
 | `--muted-foreground` | `#A1A1AA` |
 | `--subtle-foreground` | `#8A8A93` |
-| `--primary` | `#6E96FF` |
-| `--primary-hover` | `#8DACFF` |
+| `--primary` | `#FAFAFA` |
+| `--primary-hover` | `#D4D4D8` |
 | `--primary-foreground` | `#0B0B0D` |
-| `--primary-subtle` | `#16203A` |
+| `--primary-subtle` | `#26262B` |
 
 Dark mode is a first-class theme following `prefers-color-scheme`, with a manual toggle stored in the user's browser. Test both themes for every screen.
 
@@ -262,7 +262,7 @@ Categorical palette (light / dark), used in this order and never beyond four ser
 
 | Series | Light | Dark |
 |---|---|---|
-| 1 | `#1D4ED8` | `#6E96FF` |
+| 1 | `#18181B` | `#F4F4F5` |
 | 2 | `#0F766E` | `#2DD4BF` |
 | 3 | `#B45309` | `#FBBF24` |
 | 4 | `#71717A` | `#A1A1AA` |
