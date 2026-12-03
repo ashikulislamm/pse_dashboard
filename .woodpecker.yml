@@ -23,7 +23,7 @@ steps:
       - apk add --no-cache docker-cli-compose
       - echo "=== Woodpecker workspace ==="
       - pwd
-      - echo "CI commit: $CI_COMMIT_SHA"
+      - 'echo "CI commit: $CI_COMMIT_SHA"'
       - echo "=== Workspace package hashes ==="
       - sha256sum package.json package-lock.json
       - echo "=== Build image ==="
