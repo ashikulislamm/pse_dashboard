@@ -4,7 +4,15 @@ FROM node:22-alpine AS deps
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+
+RUN echo "=== Docker dependency versions ===" \
+    && node --version \
+    && npm --version \
+    && echo "=== Docker package file hashes ===" \
+    && sha256sum package.json package-lock.json \
+    && echo "=== Lockfile dependency entries ===" \
+    && grep -n '"node_modules/ajv"\|"node_modules/picomatch"' package-lock.json \
+    && npm ci --include=optional
 
 # Build the application
 FROM node:22-alpine AS builder
